@@ -17,3 +17,8 @@ docker exec -ti $(docker ps -aqf "name=users-db") psql -U postgres
 ### connect to db name users-db
 \c users_dev
 \dt
+
+## Rebuild image & test
+$ docker-compose -f docker-compose-dev.yml up -d --build
+$ docker-compose -f docker-compose-dev.yml \
+run users python manage.py test
