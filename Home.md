@@ -12,3 +12,8 @@ docker-compose -f docker-compose-dev.yml up -d
 docker ps -a
 ### Stop & Remove all docker containers
 docker stop $(docker ps -aq) && docker rm $(docker ps -aq)
+### check postgres sql 
+docker exec -ti $(docker ps -aqf "name=users-db") psql -U postgres
+### connect to db name users-db
+\c users_dev
+\dt
